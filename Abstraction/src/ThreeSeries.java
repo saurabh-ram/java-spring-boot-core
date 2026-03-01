@@ -1,0 +1,14 @@
+
+public final class ThreeSeries extends BMW {
+
+	@Override
+	void accelerate() {
+		System.out.println("Inside ThreeSeries accelerate method");
+		
+	}
+
+	@Override
+	void brake() {
+	}
+
+}

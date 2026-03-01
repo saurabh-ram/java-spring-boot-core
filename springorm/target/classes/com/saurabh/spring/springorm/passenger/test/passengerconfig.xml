@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd
+    http://www.springframework.org/schema/tx
+    http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+	<tx:annotation-driven/>
+
+<!-- 	<context:component-scan base-package="com.saurabh.spring.springorm"></context:component-scan> -->
+<!-- 	<context:component-scan base-package="com.saurabh.spring.springorm.product.dao.impl"></context:component-scan> -->
+	<context:component-scan base-package="com.saurabh.spring.springorm.passenger.dao.impl"></context:component-scan>
+
+	<bean name="dataSourceBean" class="org.springframework.jdbc.datasource.DriverManagerDataSource" p:driverClassName="com.mysql.cj.jdbc.Driver" p:url="jdbc:mysql://localhost:3306/mydb" p:username="root" p:password="password"/>
+	
+	<bean name="sessionFactoryBean" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean" p:dataSource-ref="dataSourceBean">
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.MySQLDialect</prop>
+				<prop key="hibernate.show_sql">true</prop>
+			</props>
+		</property>
+		<property name="annotatedClasses">
+			<list>
+				<value>com.saurabh.spring.springorm.passenger.entity.Passenger</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean name="hibernateTemplaate" class="org.springframework.orm.hibernate5.HibernateTemplate" p:sessionFactory-ref="sessionFactoryBean"/>
+	
+	<bean name="transactionManager" class="org.springframework.orm.hibernate5.HibernateTransactionManager" p:sessionFactory-ref="sessionFactoryBean"/>
+
+<!-- 	<bean name="employeeDaoBean" class="com.saurabh.spring.springjdbc.employee.dao.impl.EmployeeDaoImpl">
+		<property name="jdbcTemplate">
+			<ref bean="jdbcTemplaateBean"></ref>
+		</property>
+	</bean> -->
+
+<!-- 	<bean name="passengerDaoBean" class="com.saurabh.spring.springjdbc.passenger.dao.impl.PassengerDaoImpl">
+		<property name="jdbcTemplate">
+			<ref bean="jdbcTemplaateBean"></ref>
+		</property>
+	</bean> -->
+
+</beans>

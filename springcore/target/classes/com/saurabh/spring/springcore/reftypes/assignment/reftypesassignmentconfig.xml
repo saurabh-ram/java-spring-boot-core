@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<bean name="itemBean" class="com.saurabh.spring.springcore.reftypes.assignment.Item" p:id="1" p:name="iPhone" p:price="60000" p:quantity="1"/>
+    	<!-- Value as element -->
+<!--     	<property name="id">
+    		<value>1</value>
+    	</property> -->
+    	<!-- Value as attribute -->
+<!--     	<property name="name" value="iPhone"/>
+    	<property name="price">
+	    	<value>60000</value>
+    	</property>
+    	<property name="quantity">
+	    	<value>1</value>
+    	</property> -->
+<!-- 	</bean> -->
+
+	<bean name="shoppingcart" class="com.saurabh.spring.springcore.reftypes.assignment.ShoppingCart" p:items-ref="itemBean"/>
+    	<!-- Value as element -->
+<!--     	<property name="items">
+    		<ref bean="itemBean"/>
+    	</property> -->
+    	<!-- Value as attribute -->
+<!--     	<property name="items" ref="itemBean"/> -->
+<!-- 	</bean> -->
+
+</beans>

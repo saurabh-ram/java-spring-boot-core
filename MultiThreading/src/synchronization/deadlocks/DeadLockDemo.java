@@ -1,0 +1,21 @@
+package synchronization.deadlocks;
+
+public class DeadLockDemo implements Runnable{
+
+	//For a Deadlock situation all 4 methods of resource classes should be Synchronized
+	FirstResource fr = new FirstResource();
+	SecondResource sr = new SecondResource();
+	
+	public DeadLockDemo() {
+		new Thread(this).start();
+		sr.method1(fr);
+	}
+	public static void main(String[] args) {
+		new DeadLockDemo();
+	}
+	
+	@Override
+	public void run() {
+		fr.method1(sr);
+	}
+}

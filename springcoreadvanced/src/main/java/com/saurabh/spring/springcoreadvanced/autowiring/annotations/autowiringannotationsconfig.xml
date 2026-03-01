@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:annotation-config/>
+
+	<bean name="addressQuagmire" class="com.saurabh.spring.springcoreadvanced.autowiring.annotations.Address" p:hno="29" p:street="Spooner Street" p:city="Quahog"/>
+	<bean name="addressStewie" class="com.saurabh.spring.springcoreadvanced.autowiring.annotations.Address" p:hno="31" p:street="Spooner Street" p:city="Quahog"/>
+	
+<!-- 	<bean name="employeeBean" class="com.saurabh.spring.springcoreadvanced.autowiring.annotations.Employee" c:id="2" c:address-ref="addressBean" scope="prototype"/> -->
+	<bean name="employeeBean" class="com.saurabh.spring.springcoreadvanced.autowiring.annotations.Employee" scope="prototype">
+    	<!-- Value as element -->
+    	<property name="id">
+    		<value>2</value>
+    	</property>
+<!--     	<property name="address">
+    		<ref bean="addressBean"/>
+    	</property> -->
+    	<!-- Value as attribute -->
+<!--     	<property name="id" value="2"/>
+    	<property name="address" ref="addressBean"/> -->
+    	
+<!--     	<constructor-arg>
+    		<value>2</value>
+    	</constructor-arg> -->
+<!--     	<constructor-arg>
+    		<ref bean="addressBean"/>
+    	</constructor-arg> -->
+    	<!-- Value as attribute -->
+<!--     	<constructor-arg value="2"/>
+    	<constructor-arg ref="addressBean"/> -->
+	</bean>
+
+</beans>

@@ -1,0 +1,6 @@
+com\saurabh\spring\springmvcorm\user\entity\User.class
+com\saurabh\spring\springmvcorm\user\dao\impl\UserDaoImpl.class
+com\saurabh\spring\springmvcorm\user\services\impl\UserServiceImpl.class
+com\saurabh\spring\springmvcorm\user\services\UserService.class
+com\saurabh\spring\springmvcorm\user\controller\UserController.class
+com\saurabh\spring\springmvcorm\user\dao\UserDao.class

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOGO Offer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+        h1 {
+            color: #ff4081;
+        }
+        .offer {
+            margin: 20px 0;
+        }
+        select {
+            margin: 10px 0;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>YAY! It's BOGO</h1>
+    <div class="offer">
+        <input type="radio" id="offer1" name="offer" value="18">
+        <label for="offer1">Buy 1 Get 2 - $18.00 USD</label><br>
+        <input type="radio" id="offer2" name="offer" value="24">
+        <label for="offer2">Buy 2 Get 4 - $24.00 USD</label><br>
+        <input type="radio" id="offer3" name="offer" value="36" checked>
+        <label for="offer3">Buy 3 Get 6 - $36.00 USD (10% Off)</label>
+    </div>
+    
+    <div id="size-colour">
+        <label for="size1">Size #1:</label>
+        <select id="size1">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+        </select>
+        
+        <label for="colour1">Colour #1:</label>
+        <select id="colour1">
+            <option value="Black">Black</option>
+            <option value="Red">Red</option>
+            <option value="Blue">Blue</option>
+        </select>
+        
+        <label for="size2">Size #2:</label>
+        <select id="size2">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+        </select>
+
+        <label for="colour2">Colour #2:</label>
+        <select id="colour2">
+            <option value="Black">Black</option>
+            <option value="Red">Red</option>
+            <option value="Blue">Blue</option>
+        </select>
+    </div>
+    
+    <div class="total">Total: $<span id="total">18.00</span> USD</div>
+    
+    <button id="addToCart">Add to Cart</button>
+</div>
+
+<script>
+    const offerRadios = document.querySelectorAll('input[name="offer"]');
+    const totalDisplay = document.getElementById('total');
+
+    offerRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            totalDisplay.textContent = parseFloat(this.value).toFixed(2);
+        });
+    });
+
+    document.getElementById('addToCart').addEventListener('click', function() {
+        const selectedOffer = document.querySelector('input[name="offer"]:checked');
+        const totalAmount = selectedOffer.value;
+
+/*         alert(Added to cart! Total amount: $${totalAmount} USD); */
+    });
+</script>
+
+</body>
+</html>

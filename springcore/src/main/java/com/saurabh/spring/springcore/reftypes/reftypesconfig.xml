@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<bean name="scoresBean" class="com.saurabh.spring.springcore.reftypes.Scores" p:maths="80" p:physics="90" p:chemistry="78"/>
+    	<!-- Value as element -->
+<!--     	<property name="maths">
+    		<value>80</value>
+    	</property>
+    	<property name="physics">
+	    	<value>90</value>
+    	</property>
+    	<property name="chemistry">
+	    	<value>78</value>
+    	</property> -->
+<!-- 	</bean> -->
+
+	<bean name="student" class="com.saurabh.spring.springcore.reftypes.Student" p:scores-ref="scoresBean"/>
+    	<!-- Value as element -->
+<!--     	<property name="scores">
+    		<ref bean="scoresBean"/>
+    	</property> -->
+    	<!-- Value as attribute -->
+<!--     	<property name="scores" ref="scoresBean"/> -->
+<!-- 	</bean> -->
+
+</beans>
